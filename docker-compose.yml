@@ -1,0 +1,36 @@
+version: "3.9"
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: autogifts
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  bot:
+    build: .
+    depends_on:
+      - db
+    env_file: .env
+    environment:
+      DATABASE_URL: ${DATABASE_URL}
+      BOT_TOKEN: ${BOT_TOKEN}
+      ADMIN_IDS: ${ADMIN_IDS}
+      USE_WEBHOOK: ${USE_WEBHOOK}
+      WEBHOOK_URL: ${WEBHOOK_URL}
+      WEBHOOK_SECRET_TOKEN: ${WEBHOOK_SECRET_TOKEN}
+      URL_PATH: ${URL_PATH}
+      PORT: ${PORT}
+      LISTEN_ADDR: ${LISTEN_ADDR}
+      BUSINESS_CONNECTION_ID: ${BUSINESS_CONNECTION_ID}
+      AUTO_UPGRADE_PERIOD_MIN: ${AUTO_UPGRADE_PERIOD_MIN}
+      REFERRAL_PCT: ${REFERRAL_PCT}
+    ports:
+      - "${PORT}:${PORT}"
+
+volumes:
+  pgdata:
